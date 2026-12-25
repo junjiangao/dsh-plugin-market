@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "title": "Junjiangao DSH Plugins",
+  "plugins": [
+    {
+      "name": "@junjiangao/dsh-web-search-tavily",
+      "title": "Tavily Web Search",
+      "description": {
+        "zh": "为 DSH 提供 Tavily 网页搜索，支持免密钥模式和搜索参数配置。",
+        "en": "Tavily-backed search provider for the DeepSeek Harness web capability seam (ctx.web): keyless mode, full official search parameters, and the native dsh configuration form"
+      },
+      "author": "junjiangao",
+      "repository": {
+        "url": "https://github.com/junjiangao/dsh-web-search-tavily"
+      },
+      "versions": [
+        {
+          "version": "0.5.0",
+          "publishTimestamp": 1797474970,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/junjiangao/dsh-web-search-tavily",
+            "commit": "117b69c2616361574339a1f8eabfd5c853f5bf9e"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3 <0.4.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@junjiangao/dsh-mcp-manager",
+      "title": "MCP Manager",
+      "description": {
+        "zh": "统一管理官方连接器、MCP 配置和多范围 mcp.json，查看服务状态并控制工具权限。",
+        "en": "MCP server manager for DeepSeek Harness: one panel over the official mcp-manager entries and multi-scope mcp.json files, with live status, restart, probe, tool policy and the official connector accounts."
+      },
+      "author": "junjiangao",
+      "repository": {
+        "url": "https://github.com/junjiangao/dsh-mcp-manager"
+      },
+      "versions": [
+        {
+          "version": "0.8.1",
+          "publishTimestamp": 1797478684,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/junjiangao/dsh-mcp-manager",
+            "commit": "6dace4e9473793a6c6a40d62c20b47ec3aa5c81b"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}
