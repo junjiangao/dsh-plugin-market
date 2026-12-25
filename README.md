@@ -4,14 +4,17 @@
 
 市场源地址为 `git+https://github.com/junjiangao/dsh-plugin-market.git`。
 
-## 更新索引
+## 自动发布
 
-1. 在插件仓库提升版本号，确认兼容范围和构建产物已随版本推送至 main。
-2. 本地同级目录需有 `dsh-web-search-tavily`、`dsh-web-mcp-manager` 和带有已构建插件市场解析库的 `deepseek-harness`。在两个插件仓库分别同步 origin/main。
-3. 在本目录运行 `node scripts/update-market.mjs`。脚本读取 GitHub main，核对本地远端引用和插件入口，按提交时间记录 Unix 秒，使用 DSH 解析器校验后写入索引。
-4. 运行 `node scripts/check-updates.mjs`，使用同级 DSH 的已构建 plugin-market 服务和模拟的旧版安装记录，验证新版可更新、旧版无重复提示。此检查不修改用户 profile。
-5. 核对 index.json 中新增的版本和安装目标，再发布索引。相同版本保留首次收录的提交。未发布的本地修改不会进入索引。
+在插件仓库提升 package.json 版本号，提交对应的 lib 产物并推送 main。推送 CI 成功后，Notify market 工作流比较插件与市场版本。版本变化时，它通过 MARKET_SYNC_TOKEN 触发本仓库的 Sync market。该密钥仅需本仓库的 Actions 读写权限，分别保存在插件仓库的 Actions secrets 中。
 
-用户从索引安装后，DSH 可以识别同一仓库目录下更高版本的固定提交。已从分支安装且来源未固定到完整提交的用户需要先迁移安装来源。
+每次同步检查两个仓库的 main 最新提交和对应的 ci.yml 推送结果。仅当 CI 成功、包名和入口匹配、版本严格升高时才收录。发布时间取提交时间。旧版本保持原提交，校验失败不发布。市场使用自身的 GITHUB_TOKEN 写入 index.json，无定时任务。
 
-发布后使用 Node.js 24.22.3 或 26.13.1 及以上版本运行 `node scripts/check-updates.mjs --remote`，从 Git 市场源读取公开索引并核对安装目标。
+## 手动补偿与检查
+
+- 在本仓库运行 `gh workflow run sync.yml --ref main` 可重新检查两个插件。若 CI 尚未成功，该插件会被跳过。
+- 在插件仓库运行 `gh workflow run notify-market.yml --ref main` 可验证密钥及跨仓库通知。市场仍会执行全部发布检查。
+- 本地使用已登录的 gh 和 Node.js 24，运行 `npm ci --ignore-scripts`，然后运行 `node scripts/update-market.mjs`。只更新本地索引，不推送。
+- 若同级目录有已构建的 deepseek-harness，可用 Node.js 24.22.3 或 26.13.1 及以上版本运行 `node scripts/check-updates.mjs --remote`。该命令通过 DSH 市场服务读取 Git 源，模拟旧版安装并核对更新目标。
+
+用户从市场安装后可刷新市场并确认更新。来自分支且未固定到完整提交的安装需要先迁移到市场来源。

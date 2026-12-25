@@ -1,0 +1,40 @@
+name: Sync market
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 每次检查整个索引，两个插件同时通知也不会遗漏版本。
+concurrency:
+  group: market-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: 校验来源、CI 和发布版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/update-market.mjs
+      - name: 仅发布有变化的索引
+        run: |
+          if git diff --quiet -- index.json; then
+            echo '市场已是最新版本'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.json
+          git commit -m '同步通过 CI 的插件新版本'
+          git push origin HEAD:main
