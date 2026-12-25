@@ -15,6 +15,18 @@
       },
       "versions": [
         {
+          "version": "0.5.1",
+          "publishTimestamp": 1798169884,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/junjiangao/dsh-web-search-tavily",
+            "commit": "4a4977b49fdf590f38cb3f1a4067c7e88db97182"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
+          }
+        },
+        {
           "version": "0.5.0",
           "publishTimestamp": 1797474970,
           "source": {
@@ -40,6 +52,18 @@
         "url": "https://github.com/junjiangao/dsh-mcp-manager"
       },
       "versions": [
+        {
+          "version": "0.8.2",
+          "publishTimestamp": 1798169970,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/junjiangao/dsh-mcp-manager",
+            "commit": "db9bba54bab21c6c4309f5caafbaf643e4258d10"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
+          }
+        },
         {
           "version": "0.8.1",
           "publishTimestamp": 1797478684,
